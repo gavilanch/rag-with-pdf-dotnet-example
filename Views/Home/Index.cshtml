@@ -1,0 +1,64 @@
+﻿@{
+    string? indexName = ViewBag.IndexName as string;
+    string? question = ViewBag.Question as string;
+    List<string> indexes = ViewBag.Indexes as List<string> ?? [];
+}
+
+<form asp-action="UploadPdf"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <input type="file"
+               name="file"
+               accept="application/pdf"
+               class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Upload PDF
+    </button>
+</form>
+
+<form asp-action="Ask" method="post">
+
+    <div class="mb-3">
+        <label class="form-label">Documents</label>
+
+        <select name="indexName" class="form-select">
+            <option value="">Select a Document</option>
+
+            @foreach (var index in indexes)
+            {
+                <option value="@index" selected="@(index == indexName)">
+                    @index
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Question</label>
+
+        <textarea name="question"
+                  rows="5"
+                  class="form-control">@question</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Ask
+    </button>
+</form>
+
+@if (ViewBag.Response is not null)
+{
+    <hr />
+
+    <h3>Response</h3>
+
+    <div class="card">
+        <div class="card-body">
+            @ViewBag.Response
+        </div>
+    </div>
+}
